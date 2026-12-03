@@ -1,0 +1,12 @@
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\bin\Debug\net10.0\Mechanic.Shared.deps.json
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\bin\Debug\net10.0\Mechanic.Shared.dll
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\bin\Debug\net10.0\Mechanic.Shared.pdb
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\obj\Debug\net10.0\Mechanic.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\obj\Debug\net10.0\Mechanic.Shared.AssemblyInfoInputs.cache
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\obj\Debug\net10.0\Mechanic.Shared.AssemblyInfo.cs
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\obj\Debug\net10.0\Mechanic.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\obj\Debug\net10.0\Mechanic.Shared.dll
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\obj\Debug\net10.0\refint\Mechanic.Shared.dll
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\obj\Debug\net10.0\Mechanic.Shared.pdb
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\obj\Debug\net10.0\ref\Mechanic.Shared.dll
+C:\Users\Mate\Asztali gép\c#\CarMechanicWebApp\Mechanic.Shared\obj\Debug\net10.0\Mechanic.DCF98D00.Up2Date
