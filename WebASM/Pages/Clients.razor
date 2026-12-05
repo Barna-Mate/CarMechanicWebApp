@@ -1,0 +1,128 @@
+@page "/clients"
+@inject MechanicApiClient Api
+
+<PageTitle>Ügyfelek</PageTitle>
+<h1>Ügyfelek</h1>
+
+@if (_error is not null)
+{
+    <div class="alert alert-danger">@_error</div>
+}
+
+<div class="card p-3 mb-4">
+    <h5>@(_editingId is null ? "Új ügyfél felvétele" : $"Ügyfél szerkesztése (ID: {_editingId})")</h5>
+    <EditForm Model="_form" OnValidSubmit="SaveClientAsync">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-2">
+            <label class="form-label">Név</label>
+            <InputText class="form-control" @bind-Value="_form.Name" />
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Lakcím</label>
+            <InputText class="form-control" @bind-Value="_form.Address" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <InputText class="form-control" @bind-Value="_form.Email" />
+        </div>
+
+        <button class="btn btn-primary me-2" type="submit" disabled="@_isBusy">Mentés</button>
+        @if (_editingId is not null)
+        {
+            <button class="btn btn-secondary" type="button" @onclick="CancelEdit">Mégse</button>
+        }
+    </EditForm>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th><th>Név</th><th>Lakcím</th><th>Email</th><th>Műveletek</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in _clients)
+        {
+            <tr @key="client.Id">
+                <td>@client.Id</td>
+                <td>@client.Name</td>
+                <td>@client.Address</td>
+                <td>@client.Email</td>
+                <td>
+                    <button class="btn btn-sm btn-warning me-1" @onclick="() => StartEdit(client)">Szerkesztés</button>
+                    <button class="btn btn-sm btn-danger" @onclick="() => DeleteClientAsync(client.Id)">Törlés</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<ClientDto> _clients = [];
+    private UpsertClientRequest _form = new();
+    private int? _editingId;
+    private string? _error;
+    private bool _isBusy;
+
+    protected override Task OnInitializedAsync() => LoadClientsAsync();
+
+    private async Task LoadClientsAsync()
+    {
+        try
+        {
+            _error = null;
+            _clients = await Api.GetClientsAsync();
+        }
+        catch (Exception ex) { _error = ex.Message; }
+    }
+
+    private async Task SaveClientAsync()
+    {
+        _isBusy = true;
+        _error = null;
+        try
+        {
+            if (_editingId is null)
+                await Api.CreateClientAsync(_form);
+            else
+                await Api.UpdateClientAsync(_editingId.Value, _form);
+
+            CancelEdit();
+            await LoadClientsAsync();
+        }
+        catch (Exception ex) { _error = ex.Message; }
+        finally { _isBusy = false; }
+    }
+
+    private void StartEdit(ClientDto client)
+    {
+        _editingId = client.Id;
+        _form = new UpsertClientRequest
+        {
+            Name = client.Name,
+            Address = client.Address,
+            Email = client.Email
+        };
+    }
+
+    private void CancelEdit()
+    {
+        _editingId = null;
+        _form = new UpsertClientRequest();
+    }
+
+    private async Task DeleteClientAsync(int id)
+    {
+        _isBusy = true;
+        _error = null;
+        try
+        {
+            await Api.DeleteClientAsync(id);
+            await LoadClientsAsync();
+        }
+        catch (Exception ex) { _error = ex.Message; }
+        finally { _isBusy = false; }
+    }
+}

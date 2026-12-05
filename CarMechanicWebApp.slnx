@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Mechanic.Shared/Mechanic.Shared.csproj" />
   <Project Path="MechanicAPI/MechanicAPI.csproj" />
+  <Project Path="WebASM/WebASM.csproj" />
 </Solution>

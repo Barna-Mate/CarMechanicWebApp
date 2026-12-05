@@ -1,0 +1,189 @@
+@page "/works"
+@inject MechanicApiClient Api
+
+<PageTitle>Munkák</PageTitle>
+<h1>Munkák</h1>
+
+@if (_error is not null)
+{
+    <div class="alert alert-danger">@_error</div>
+}
+
+<div class="card p-3 mb-4">
+    <h5>@(_editingId is null ? "Új munka felvétele" : $"Munka szerkesztése (ID: {_editingId})")</h5>
+    <EditForm Model="_form" OnValidSubmit="SaveWorkAsync">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="row g-2">
+            <div class="col-md-4">
+                <label class="form-label">Ügyfél</label>
+                <InputSelect class="form-select" @bind-Value="_form.ClientId">
+                    <option value="0">-- Válassz ügyfelet --</option>
+                    @foreach (var c in _clients)
+                    {
+                        <option value="@c.Id">@c.Id - @c.Name</option>
+                    }
+                </InputSelect>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Rendszám (pl. ABC-123)</label>
+                <InputText class="form-control" @bind-Value="_form.LicensePlate" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Gyártási év</label>
+                <InputNumber class="form-control" @bind-Value="_form.ProductionDate" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Kategória</label>
+                <InputSelect class="form-select" @bind-Value="_form.WorkCategory">
+                    @foreach (var cat in Enum.GetValues<WorkCategories>())
+                    {
+                        <option value="@cat">@cat</option>
+                    }
+                </InputSelect>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Súlyosság (1-10)</label>
+                <InputNumber class="form-control" @bind-Value="_form.Severity" />
+            </div>
+            @if (_editingId is not null)
+            {
+                <div class="col-md-4">
+                    <label class="form-label">Állapot</label>
+                    <InputSelect class="form-select" @bind-Value="_form.Progress">
+                        @foreach (var p in Enum.GetValues<ProgressValues>().Where(p => (int)p >= (int)_minProgress))
+                        {
+                            <option value="@p">@p</option>
+                        }
+                    </InputSelect>
+                </div>
+            }
+            <div class="col-12">
+                <label class="form-label">Hiba rövid leírása</label>
+                <InputText class="form-control" @bind-Value="_form.ShortDescription" />
+            </div>
+            @if (_editingId is not null)
+            {
+                <div class="col-12">
+                    <label class="form-label">Javítási napló (Befejezett állapothoz kötelező)</label>
+                    <InputTextArea class="form-control" @bind-Value="_form.RepairLog" />
+                </div>
+            }
+        </div>
+
+        <div class="mt-3">
+            <button class="btn btn-primary me-2" type="submit" disabled="@_isBusy">Mentés</button>
+            @if (_editingId is not null)
+            {
+                <button class="btn btn-secondary" type="button" @onclick="CancelEdit">Mégse</button>
+            }
+        </div>
+    </EditForm>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th><th>Ügyfél</th><th>Rendszám</th><th>Évjárat</th>
+            <th>Kategória</th><th>Súlyosság</th><th>Állapot</th><th>Becsült óra</th><th>Műveletek</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var w in _works)
+        {
+            <tr @key="w.Id">
+                <td>@w.Id</td>
+                <td>@w.ClientName</td>
+                <td>@w.LicensePlate</td>
+                <td>@w.ProductionDate</td>
+                <td>@w.WorkCategory</td>
+                <td>@w.Severity</td>
+                <td>@w.Progress</td>
+                <td><strong>@w.EstimatedHours óra</strong></td>
+                <td>
+                    <button class="btn btn-sm btn-warning me-1" @onclick="() => StartEdit(w)">Szerkesztés</button>
+                    <button class="btn btn-sm btn-danger" @onclick="() => DeleteWorkAsync(w.Id)">Törlés</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<ClientDto> _clients = [];
+    private List<WorkDto> _works = [];
+    private UpdateWorkRequest _form = new();
+    private int? _editingId;
+    private ProgressValues _minProgress = ProgressValues.FelvettMunka;
+    private string? _error;
+    private bool _isBusy;
+
+    protected override Task OnInitializedAsync() => LoadDataAsync();
+
+    private async Task LoadDataAsync()
+    {
+        try
+        {
+            _error = null;
+            _clients = await Api.GetClientsAsync();
+            _works = await Api.GetWorksAsync();
+        }
+        catch (Exception ex) { _error = ex.Message; }
+    }
+
+    private async Task SaveWorkAsync()
+    {
+        _isBusy = true;
+        _error = null;
+        try
+        {
+            if (_editingId is null)
+                await Api.CreateWorkAsync(_form);
+            else
+                await Api.UpdateWorkAsync(_editingId.Value, _form);
+
+            CancelEdit();
+            await LoadDataAsync();
+        }
+        catch (Exception ex) { _error = ex.Message; }
+        finally { _isBusy = false; }
+    }
+
+    private void StartEdit(WorkDto w)
+    {
+        _editingId = w.Id;
+        _minProgress = w.Progress;
+        _form = new UpdateWorkRequest
+        {
+            ClientId = w.ClientId,
+            LicensePlate = w.LicensePlate,
+            ProductionDate = w.ProductionDate,
+            WorkCategory = w.WorkCategory,
+            ShortDescription = w.ShortDescription,
+            Severity = w.Severity,
+            Progress = w.Progress,
+            RepairLog = w.RepairLog
+        };
+    }
+
+    private void CancelEdit()
+    {
+        _editingId = null;
+        _minProgress = ProgressValues.FelvettMunka;
+        _form = new UpdateWorkRequest();
+    }
+
+    private async Task DeleteWorkAsync(int id)
+    {
+        _isBusy = true;
+        _error = null;
+        try
+        {
+            await Api.DeleteWorkAsync(id);
+            await LoadDataAsync();
+        }
+        catch (Exception ex) { _error = ex.Message; }
+        finally { _isBusy = false; }
+    }
+}
