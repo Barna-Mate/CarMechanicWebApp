@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Mate\\Asztali gép\\c#\\CarMechanicWebApp\\Mechanic.Shared\\Mechanic.Shared.csproj",
+      "projectUniqueName": "C:\\Users\\Mate\\Asztali gép\\gitC#\\CarMechanicWebApp\\Mechanic.Shared\\Mechanic.Shared.csproj",
       "projectName": "Mechanic.Shared",
-      "projectPath": "C:\\Users\\Mate\\Asztali gép\\c#\\CarMechanicWebApp\\Mechanic.Shared\\Mechanic.Shared.csproj",
+      "projectPath": "C:\\Users\\Mate\\Asztali gép\\gitC#\\CarMechanicWebApp\\Mechanic.Shared\\Mechanic.Shared.csproj",
       "packagesPath": "C:\\Users\\Mate\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Mate\\Asztali gép\\c#\\CarMechanicWebApp\\Mechanic.Shared\\obj\\",
+      "outputPath": "C:\\Users\\Mate\\Asztali gép\\gitC#\\CarMechanicWebApp\\Mechanic.Shared\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

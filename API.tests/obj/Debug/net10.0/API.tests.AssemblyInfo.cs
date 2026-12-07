@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("API.tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+71384752e7ed2d6e5825354c3b2fc66fb5b9af15")]
 [assembly: System.Reflection.AssemblyProductAttribute("API.tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("API.tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

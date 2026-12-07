@@ -2118,11 +2118,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Mate\\Asztali gép\\c#\\CarMechanicWebApp\\WebASM\\WebASM.csproj",
+      "projectUniqueName": "C:\\Users\\Mate\\Asztali gép\\gitC#\\CarMechanicWebApp\\WebASM\\WebASM.csproj",
       "projectName": "WebASM",
-      "projectPath": "C:\\Users\\Mate\\Asztali gép\\c#\\CarMechanicWebApp\\WebASM\\WebASM.csproj",
+      "projectPath": "C:\\Users\\Mate\\Asztali gép\\gitC#\\CarMechanicWebApp\\WebASM\\WebASM.csproj",
       "packagesPath": "C:\\Users\\Mate\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Mate\\Asztali gép\\c#\\CarMechanicWebApp\\WebASM\\obj\\",
+      "outputPath": "C:\\Users\\Mate\\Asztali gép\\gitC#\\CarMechanicWebApp\\WebASM\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -2144,8 +2144,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\Mate\\Asztali gép\\c#\\CarMechanicWebApp\\Mechanic.Shared\\Mechanic.Shared.csproj": {
-              "projectPath": "C:\\Users\\Mate\\Asztali gép\\c#\\CarMechanicWebApp\\Mechanic.Shared\\Mechanic.Shared.csproj"
+            "C:\\Users\\Mate\\Asztali gép\\gitC#\\CarMechanicWebApp\\Mechanic.Shared\\Mechanic.Shared.csproj": {
+              "projectPath": "C:\\Users\\Mate\\Asztali gép\\gitC#\\CarMechanicWebApp\\Mechanic.Shared\\Mechanic.Shared.csproj"
             }
           }
         }
