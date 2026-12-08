@@ -1,0 +1,94 @@
+html, body {
+    min-height: 100vh;
+    margin: 0;
+    color: #ffffff;
+    background: linear-gradient(135deg, #7ed957 0%, #3a4f41 45%, #23272a 100%);
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, rgba(126, 217, 87, 0.25) 0%, rgba(25, 29, 32, 0.92) 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.app-sidebar .nav-link {
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 0.6rem 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.app-sidebar .nav-link:hover,
+.app-sidebar .nav-link.active {
+    background-color: rgba(126, 217, 87, 0.35);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Kártyák és űrlapok áttetsző sötét üveghatással */
+.card {
+    background-color: rgba(30, 34, 38, 0.78);
+    border: 1px solid rgba(126, 217, 87, 0.35);
+    color: #ffffff;
+    backdrop-filter: blur(6px);
+}
+
+.form-label,
+h1, h2, h3, h4, h5, p, label {
+    color: #ffffff;
+}
+
+.form-control,
+.form-select {
+    background-color: rgba(25, 29, 32, 0.85);
+    color: #ffffff;
+    border: 1px solid rgba(126, 217, 87, 0.45);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: rgba(25, 29, 32, 0.95);
+    color: #ffffff;
+    border-color: #7ed957;
+    box-shadow: 0 0 0 0.2rem rgba(126, 217, 87, 0.3);
+}
+
+.form-select option {
+    background-color: #23272a;
+    color: #ffffff;
+}
+
+/* Táblázatok */
+.table {
+    --bs-table-bg: rgba(30, 34, 38, 0.72);
+    --bs-table-striped-bg: rgba(126, 217, 87, 0.1);
+    --bs-table-color: #ffffff;
+    --bs-table-striped-color: #ffffff;
+    --bs-table-border-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.table thead th {
+    background-color: rgba(20, 24, 27, 0.9);
+    color: #a8f08a;
+}
+
+/* Elsődleges gomb világoszöld stílusban */
+.btn-primary {
+    background-color: #5cb85c;
+    border-color: #4cae4c;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: #4cae4c;
+    border-color: #398439;
+}
+
+.validation-message,
+.validation-errors {
+    color: #ffb3b3;
+}
